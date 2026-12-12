@@ -594,10 +594,15 @@ def main() -> None:
 
     #conservative speed; can increase with command line options
     updiSpeed = 38400
+    forceSpeed=False
     if args.updispeed:
-        updiSpeed = int(args.updispeed)
+        s = args.updispeed
+        if s.endswith("!"):
+            forceSpeed=True
+            s=s[:-1]
+        updiSpeed = int(s)
 
-    if updiSpeed not in [300, 1200, 2400, 4800, 9600, 14400, 19200, 38400, 57600, 64000, 75000, 115200, 230400, 460800, 500000, 750000, 921600]:
+    if not forceSpeed and updiSpeed not in [300, 1200, 2400, 4800, 9600, 14400, 19200, 38400, 57600, 64000, 75000, 115200, 230400, 460800, 500000, 750000, 921600]:
         error("Bad value for --updispeed")
         sys.exit(1)
 

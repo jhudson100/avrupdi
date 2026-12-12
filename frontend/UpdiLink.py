@@ -98,6 +98,8 @@ class UpdiLink:
                 debug("Already connected; not trying to reconnect")
                 return
 
+            self.UPDISPEED(self.updiSpeed)
+
             remoteAlreadyConnected = self.CONNECT_UPDI()
             self.connected=True
 
@@ -113,7 +115,6 @@ class UpdiLink:
             time.sleep(0.5)
             self.port.discardInput()
 
-            self.UPDISPEED(self.updiSpeed)
 
             #we can enable programming even if we don't
             #know which chip model we have yet.
@@ -281,7 +282,10 @@ class UpdiLink:
                 try:
                     R = json.loads(toDecode)
                 except json.decoder.JSONDecodeError as e:
+                    print("="*30)
+                    print("BAD JSON")
                     print("RESP: ->"+resp+"<-")
+                    print("="*30)
                     raise
                 if not R["ok"]:
                     raise CommandException("Error",json=str(R))
@@ -297,7 +301,7 @@ class UpdiLink:
         return self.waitForString(PROMPT)[:-len(PROMPT)]
 
     def waitForString(self,needle:str) -> str:
-        #debug("WAIT FOR STRING:",repr(needle))
+        debug("WAIT FOR STRING:",repr(needle))
         try:
             previousNewline=-1
             haystack=[]

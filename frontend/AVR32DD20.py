@@ -84,10 +84,10 @@ class AVRxxDyzz(chips.Chip):
         waitUntilTrue(lambda: not self.getNVMControllerBusy(avrLink) )
 
 
-chips.registerChip("avr16dd14",   0x1100, ( 0x1e, 0x95, 0x34 ), lambda name: AVRxxDyzz(name, FLASH_SIZE=16)  )
-chips.registerChip("avr16dd20",   0x1100, ( 0x1e, 0x95, 0x33 ), lambda name: AVRxxDyzz(name, FLASH_SIZE=16)  )
-chips.registerChip("avr16dd28",   0x1100, ( 0x1e, 0x95, 0x32 ), lambda name: AVRxxDyzz(name, FLASH_SIZE=16)  )
-chips.registerChip("avr16dd32",   0x1100, ( 0x1e, 0x95, 0x31 ), lambda name: AVRxxDyzz(name, FLASH_SIZE=16)  )
+chips.registerChip("avr16dd14",   0x1100, ( 0x1e, 0x94, 0x34 ), lambda name: AVRxxDyzz(name, FLASH_SIZE=16)  )
+chips.registerChip("avr16dd20",   0x1100, ( 0x1e, 0x94, 0x33 ), lambda name: AVRxxDyzz(name, FLASH_SIZE=16)  )
+chips.registerChip("avr16dd28",   0x1100, ( 0x1e, 0x94, 0x32 ), lambda name: AVRxxDyzz(name, FLASH_SIZE=16)  )
+chips.registerChip("avr16dd32",   0x1100, ( 0x1e, 0x94, 0x31 ), lambda name: AVRxxDyzz(name, FLASH_SIZE=16)  )
 chips.registerChip("avr32dd14",   0x1100, ( 0x1e, 0x95, 0x3b ), lambda name: AVRxxDyzz(name, FLASH_SIZE=32)  )
 chips.registerChip("avr32dd20",   0x1100, ( 0x1e, 0x95, 0x3a ), lambda name: AVRxxDyzz(name, FLASH_SIZE=32)  )
 chips.registerChip("avr32dd28",   0x1100, ( 0x1e, 0x95, 0x39 ), lambda name: AVRxxDyzz(name, FLASH_SIZE=32)  )
