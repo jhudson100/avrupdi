@@ -28,6 +28,22 @@ void outputString(const char* key, const char* value){
     fputs("\"",stdout);
 }
 
+void outputStringStart(const char* key){
+    fputs(", \"",stdout);
+    fputs(key,stdout);
+    fputs("\": \"",stdout);
+}
+
+void outputByteInHexString(uint8_t b){
+    const char* hex="0123456789abcdef";
+    fputc(hex[b>>4],stdout);
+    fputc(hex[b&0xf],stdout);
+}
+
+void outputStringEnd(){
+    fputs("\"",stdout);
+}
+
 void outputInt(const char* key, uint32_t value){
     fputs(", \"",stdout);
     fputs(key,stdout);

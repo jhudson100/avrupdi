@@ -32,6 +32,12 @@ void outputEnd();
 //is done for characters in the string.
 void outputString(const char* key, const char* value);
 
+//these three are useful for outputting a string consisting of hex bytes
+void outputStringStart(const char* key);
+void outputByteInHexString(uint8_t b);
+void outputStringEnd();
+
+
 //output an integer value
 void outputInt(const char* key, uint32_t value);
 

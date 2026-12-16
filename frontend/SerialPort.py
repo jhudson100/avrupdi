@@ -10,8 +10,6 @@ from typing import Any,Callable
 from typing import NamedTuple
 from log import debug
 import typing
-# ~ if typing.TYPE_CHECKING:
-    # ~ from ATmega4808 import ATmega4808
 from UpdiLink import UpdiLink
 from Exceptions import ProtocolError,Timeout
 from chips import Chip
@@ -106,11 +104,9 @@ class SerialPort:
         matches={}
         for port in ports:
             matches[port.device] = 0
-            if "microchip technology" in str(port.manufacturer).lower():
+            if port.serial_number and port.serial_number.startswith("UPDI0_"):
                 matches[port.device] += 1
-            if str(port.hwid).lower() == "04d8:00dd":
-                matches[port.device] += 1
-            if "usb serial" in str(port).lower():
+            if port.vid and port.vid == 0x2e8a:
                 matches[port.device] += 1
 
         tmp = list(matches.items())

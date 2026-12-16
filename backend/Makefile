@@ -11,7 +11,7 @@ dist: backend.bin
 backend.bin: backend.elf
 	avr-objcopy -O binary -R .eeprom --gap-fill 0xff backend.elf backend.bin
 
-backend.elf: report.o serial.o updi.o backend.o util.o
+backend.elf: report.o serial.o updi.o backend.o util.o scratchspace.o
 	$(CC) $^ -o $@ -Wl,-Map -Wl,linker.map
 	avr-strip $@
 	python getsize.py $@
@@ -29,6 +29,9 @@ updi.o: updi.c $(wildcard *.h)
 	$(CC) -c $<
 
 util.o: util.c $(wildcard *.h)
+	$(CC) -c $<
+
+scratchspace.o: scratchspace.c scratchspace.h
 	$(CC) -c $<
 
 clean:

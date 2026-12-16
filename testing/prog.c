@@ -5,6 +5,9 @@
 #include <avr/io.h>
 #include <util/delay.h>
 
+//this is to make the output file have a
+//reasonably large size for testing
+const uint8_t testData[4096];
 
 int main(){
     LED_PORT.DIRSET = LED_PIN;

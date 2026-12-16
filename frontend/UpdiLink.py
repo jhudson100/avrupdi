@@ -56,6 +56,10 @@ import profiling
 
 debug = log.debug
 
+def hexStringToBytes(s:str) -> bytes:
+    assert len(s) % 2 == 0
+    return bytes( [ int(s[i:i+2],16) for i in range(0,len(s),2) ] )
+    
 class UpdiLink:
 
     def __init__(self, port: "SerialPort",chip: chips.Chip|None, updiSpeed: int, ignoreSignature:bool):
@@ -221,11 +225,11 @@ class UpdiLink:
 
     def LD_REPEAT(self,count:int) -> bytes:
         d = self._sendCommand(f"LD_REPEAT {count}")
-        return bytes(d["data"])
+        return hexStringToBytes(d["data"])
 
     def LDS_REPEAT(self,addr:int, count:int) -> bytes:
         d = self._sendCommand(f"REP_LDS {addr} {count}")
-        return bytes(d["data"])
+        return hexStringToBytes(d["data"])
 
     def KEY(self, key:bytes) -> None:
         tmp = " ".join([ str(q) for q in key])
